@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Misi Penjelajah Pengetahuan</title>
+<style>
+:root{--ink:#24334a;--muted:#65758b;--blue:#2867a8;--sky:#eaf5ff;--gold:#f3bd4f;--green:#2d936c;--paper:#fffdf7;--line:#dce6ef}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:linear-gradient(160deg,#dff2ff,#f8f4e7 55%,#e8f6e9);min-height:100vh}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.container{width:min(980px,94%);margin:0 auto;padding:22px 0 45px}
+header{background:linear-gradient(120deg,#245b91,#3888b5);color:white;padding:26px;border-radius:22px;box-shadow:0 8px 24px #294f7022}
+header h1{margin:0 0 8px;font-size:clamp(25px,5vw,38px)}
+header p{margin:0;line-height:1.5;color:#e8f5ff}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.stat{background:#ffffffd9;border:1px solid var(--line);padding:10px 15px;border-radius:14px;font-weight:bold}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;margin:16px 0;box-shadow:0 5px 18px #35506b0d}
+h2{margin:0 0 12px;font-size:22px}
+h3{margin:0 0 8px}
+.muted{color:var(--muted);line-height:1.55}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}
+.mission{border:2px solid var(--line);background:white;border-radius:17px;padding:17px;text-align:left;transition:.15s;min-height:150px}
+.mission:hover{transform:translateY(-2px);border-color:#8bbce3}
+.mission .emoji{font-size:35px;display:block;margin-bottom:9px}
+.mission strong{display:block;margin-bottom:6px;font-size:17px}
+.mission small{color:var(--muted);line-height:1.4}
+.primary{background:var(--blue);color:white;border:0;border-radius:11px;padding:11px 17px;font-weight:bold}
+.secondary{background:#e8f1f8;color:#245b91;border:1px solid #c9ddeb;border-radius:11px;padding:10px 14px;font-weight:bold}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.question{border:1px solid var(--line);padding:15px;border-radius:14px;margin:13px 0;background:white}
+.question p{font-weight:bold;line-height:1.5;margin:0 0 11px}
+.option{display:block;padding:9px 11px;border:1px solid #e1e8ef;border-radius:10px;margin:7px 0;cursor:pointer;line-height:1.4}
+.option:hover{background:#f2f8fd}
+.option input{margin-right:8px}
+.feedback{margin-top:10px;padding:11px;border-radius:10px;background:#f0f6fb;line-height:1.5}
+textarea{width:100%;min-height:90px;border:1px solid #cbd9e5;border-radius:11px;padding:12px;resize:vertical}
+input[type=text]{width:100%;padding:11px;border:1px solid #cbd9e5;border-radius:10px}
+.tag{display:inline-block;background:#fff1c9;color:#76520a;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:bold;margin-bottom:10px}
+.picture{font-size:64px;text-align:center;background:linear-gradient(#dff3ff,#fff4d5);border-radius:14px;padding:25px;margin:10px 0}
+.hidden{display:none!important}
+.progress{height:10px;background:#e6edf3;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress span{display:block;height:100%;background:var(--green);width:0;transition:.2s}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:12px}
+@media(max-width:600px){.panel{padding:16px}header{padding:21px}.mission{min-height:130px}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="tag">PERMAINAN EDUKASI BAHASA INDONESIA</div>
+  <h1>🧭 Misi Penjelajah Pengetahuan</h1>
+  <p>Jelajahi fenomena alam, dengarkan penjelasannya, amati gambar, sampaikan gagasan, dan tulis pengetahuanmu!</p>
+</header>
+
+<div class="stats">
+  <div class="stat">⭐ Skor: <span id="score">0</span></div>
+  <div class="stat">🏅 Bintang: <span id="stars">0</span></div>
+  <div class="stat">📚 Misi selesai: <span id="done">0</span>/4</div>
+</div>
+
+<section id="home" class="panel">
+  <h2>🗺️ Peta Petualangan</h2>
+  <p class="muted">Selesaikan empat wilayah berikut. Setiap wilayah melatih keterampilan berbahasa yang berbeda.</p>
+  <div class="map">
+    <button class="mission" onclick="openMission('listen')"><span class="emoji">🌳</span><strong>1. Hutan Pendengaran</strong><small>Dengarkan teks tentang proses terjadinya hujan, lalu jawab pertanyaan.</small></button>
+    <button class="mission" onclick="openMission('read')"><span class="emoji">🌈</span><strong>2. Perpustakaan Pengamatan</strong><small>Amati ilustrasi dan baca teks eksplanasi sederhana.</small></button>
+    <button class="mission" onclick="openMission('speak')"><span class="emoji">🏡</span><strong>3. Alun-Alun Gagasan</strong><small>Latihan menyampaikan pendapat berdasarkan teks.</small></button>
+    <button class="mission" onclick="openMission('write')"><span class="emoji">✏️</span><strong>4. Bengkel Penulisan</strong><small>Kenali struktur teks, kata penghubung, dan tulis penjelasan.</small></button>
+  </div>
+  <div class="actions"><button class="primary" onclick="startAll()">Mulai semua soal</button></div>
+</section>
+
+<section id="mission" class="panel hidden">
+  <div class="tag" id="missionTag">MISI</div>
+  <h2 id="missionTitle"></h2>
+  <div id="missionContent"></div>
+  <div class="actions">
+    <button class="secondary" onclick="backHome()">← Kembali ke peta</button>
+  </div>
+</section>
+
+<section id="quiz" class="panel hidden">
+  <div class="tag">TANTANGAN 10 PILIHAN GANDA</div>
+  <h2>Uji Pengetahuanmu</h2>
+  <p class="muted">Pilih satu jawaban yang paling tepat untuk setiap pertanyaan.</p>
+  <div class="progress"><span id="quizProgress"></span></div>
+  <div id="quizQuestions"></div>
+  <div class="actions"><button class="primary" onclick="gradeQuiz()">Periksa jawaban</button><button class="secondary" onclick="backHome()">Kembali</button></div>
+  <div id="quizResult"></div>
+</section>
+
+<section id="written" class="panel hidden">
+  <div class="tag">TANTANGAN 5 ISIAN</div>
+  <h2>Waktunya Menulis</h2>
+  <p class="muted">Jawablah dengan kalimat atau kata yang tepat. Untuk nomor terakhir, tulislah teks eksplanasi singkat.</p>
+  <div id="writtenQuestions"></div>
+  <div class="actions"><button class="primary" onclick="gradeWritten()">Periksa jawaban</button><button class="secondary" onclick="backHome()">Kembali</button></div>
+  <div id="writtenResult"></div>
+</section>
+
+<section id="report" class="panel hidden">
+  <h2>🎉 Petualangan Selesai!</h2>
+  <p id="reportText" class="muted"></p>
+  <div class="actions"><button class="primary" onclick="restart()">Ulangi permainan</button></div>
+</section>
+<footer>Dibuat sebagai media latihan Bahasa Indonesia • Misi Penjelajah Pengetahuan</footer>
+</div>
+
+<script>
+const listeningText = "Matahari memanaskan air yang ada di laut, sungai, dan danau. Air tersebut menguap ke udara. Uap air kemudian naik dan berkumpul membentuk awan. Semakin lama, awan menjadi tebal dan mengandung banyak titik air. Ketika titik-titik air semakin berat, air jatuh ke bumi sebagai hujan.";
+const questions = [
+ {area:"Menyimak",q:"Dari manakah air yang mengalami penguapan berasal?",o:["Laut, sungai, dan danau","Gunung dan hutan","Jalan dan rumah","Tanah dan batu"],a:0,e:"Air yang menguap berasal dari laut, sungai, dan danau."},
+ {area:"Menyimak",q:"Apa yang menyebabkan air menguap?",o:["Tiupan angin","Panas matahari","Turunnya hujan","Tebalnya awan"],a:1,e:"Panas matahari menyebabkan air berubah menjadi uap."},
+ {area:"Menyimak",q:"Mengapa air akhirnya jatuh ke bumi sebagai hujan?",o:["Matahari semakin panas","Awan menghilang","Titik-titik air semakin berat","Angin berhenti bertiup"],a:2,e:"Titik-titik air di awan menjadi berat lalu jatuh sebagai hujan."},
+ {area:"Membaca dan Memirsa",q:"Berdasarkan ilustrasi, kapan pelangi dapat terlihat?",o:["Ketika malam hari","Ketika hujan turun tanpa henti","Ketika matahari bersinar setelah hujan","Ketika langit tidak memiliki awan"],a:2,e:"Pelangi dapat terlihat ketika matahari bersinar dan masih ada titik-titik air di udara.",picture:true},
+ {area:"Membaca dan Memirsa",q:"Mengapa pelangi dapat terlihat setelah hujan ketika matahari bersinar?",o:["Air hujan berubah menjadi awan hitam","Cahaya matahari berinteraksi dengan titik-titik air","Matahari berubah menjadi warna-warni","Angin membawa warna ke langit"],a:1,e:"Cahaya matahari berinteraksi dengan titik-titik air sehingga tampak warna-warni.",picture:true},
+ {area:"Membaca dan Memirsa",q:"Apa yang dapat menyebabkan air meluap ke lingkungan sekitar?",o:["Saluran air tersumbat sampah","Lingkungan yang bersih","Tanaman tumbuh subur","Udara yang sejuk"],a:0,e:"Sampah yang menyumbat saluran air dapat menghambat aliran air dan menyebabkan luapan.",passage:true},
+ {area:"Berbicara",q:"Pendapat manakah yang sesuai dengan teks tentang banjir?",o:["Sampah sebaiknya dibuang ke sungai.","Menjaga kebersihan saluran air dapat membantu mencegah banjir.","Banjir adalah peristiwa menyenangkan.","Kita tidak perlu menjaga lingkungan."],a:1,e:"Pendapat tersebut sesuai dengan isi teks dan memberi solusi yang baik.",passage:true},
+ {area:"Berbicara",q:"Kalimat manakah yang menyampaikan gagasan secara runtut dan jelas?",o:["Hujan, air, lalu awan, kemudian matahari.","Banjir terjadi karena air meluap. Salah satu penyebabnya adalah saluran air tersumbat sampah.","Sampah itu banyak, banjir itu air, lingkungan itu bersih.","Saya suka hujan karena banjir terjadi di jalan."],a:1,e:"Kalimat tersebut menyampaikan peristiwa dan penyebabnya secara jelas."},
+ {area:"Menulis",q:"Bagian teks eksplanasi yang berisi gambaran umum tentang suatu peristiwa disebut ....",o:["Penutup","Deretan penjelas","Pernyataan umum","Kesimpulan pribadi"],a:2,e:"Pernyataan umum memperkenalkan fenomena yang dijelaskan."},
+ {area:"Menulis",q:"Kata penghubung yang tepat: 'Air laut terkena panas matahari, ... air tersebut menguap ke udara.'",o:["tetapi","kemudian","meskipun","walaupun"],a:1,e:"Kemudian menunjukkan urutan kejadian."}
+];
+const written = [
+ {q:"Air laut, sungai, dan danau menguap karena terkena panas ....",answers:["matahari"],hint:"Sumber panas yang membantu penguapan."},
+ {q:"Setelah uap air berkumpul dan membentuk awan, apa yang terjadi ketika titik-titik air semakin berat?",answers:["air jatuh ke bumi sebagai hujan","hujan turun","titik air jatuh menjadi hujan"],hint:"Jelaskan proses terakhir dalam teks yang didengar."},
+ {q:"Lengkapi kalimat: 'Hujan turun dengan deras ... saluran air tersumbat sampah sehingga terjadi banjir.'",answers:["karena"],hint:"Kata penghubung yang menunjukkan sebab."},
+ {q:"Buat satu kalimat menggunakan kata 'kemudian' untuk menjelaskan proses terjadinya hujan.",answers:[],hint:"Contoh: Uap air naik ke udara, kemudian berkumpul membentuk awan.",open:true},
+ {q:"Tulislah teks eksplanasi sederhana tentang proses terjadinya hujan. Sertakan pernyataan umum, deretan penjelas, dan penutup.",answers:[],hint:"Tulis sekurang-kurangnya tiga kalimat dan gunakan kata penghubung.",open:true}
+];
+let score=0, stars=0, completed=new Set(), quizGraded=false, writtenGraded=false;
+const $=id=>document.getElementById(id);
+function show(id){["home","mission","quiz","written","report"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
+function updateStats(){$("score").textContent=score;$("stars").textContent=stars;$("done").textContent=completed.size;}
+function backHome(){show("home");}
+function openMission(which){
+ show("mission");
+ const data={
+ listen:["🌳 Hutan Pendengaran","Menyimak",`<p class="muted">Dengarkan teks berikut. Tekan tombol untuk mendengarkannya, lalu ceritakan kembali informasi penting yang kamu ingat.</p><div class="question"><h3>Proses Terjadinya Hujan</h3><p>${listeningText}</p><button class="primary" onclick="speakText(listeningText)">🔊 Dengarkan teks</button></div><p class="muted">Setelah mendengarkan, kerjakan soal pilihan ganda nomor 1–3 pada bagian Uji Pengetahuan.</p>`],
+ read:["🌈 Perpustakaan Pengamatan","Membaca dan Memirsa",`<div class="picture">🌦️ 🌈 ☀️</div><p class="muted">Amati ilustrasi: hujan telah reda, matahari bersinar, dan pelangi tampak di langit. Bacalah juga teks banjir pada bagian soal. Temukan informasi yang terlihat dan informasi yang dapat kamu simpulkan.</p><div class="question"><h3>Latihan membaca nyaring</h3><p>Pelangi merupakan gejala alam yang tampak ketika cahaya matahari berinteraksi dengan titik-titik air di udara.</p><p class="muted">Bacalah kalimat tersebut dengan lafal jelas dan intonasi yang tepat.</p></div>`],
+ speak:["🏡 Alun-Alun Gagasan","Berbicara dan Mempresentasikan",`<div class="question"><h3>Topik: Mencegah Banjir</h3><p>Banjir dapat terjadi ketika hujan deras dan saluran air tersumbat sampah.</p><p><b>Tantangan:</b> Sampaikan pendapatmu: Mengapa kita perlu menjaga kebersihan saluran air?</p><textarea id="speechNotes" placeholder="Tuliskan kata kunci gagasanmu sebelum menyampaikannya secara lisan..."></textarea><p class="muted">Setelah menulis kata kunci, sampaikan jawabanmu dengan suara lantang. Gunakan alasan dan kosakata yang bervariasi.</p></div>`],
+ write:["✏️ Bengkel Penulisan","Menulis",`<div class="question"><h3>Kenali struktur teks eksplanasi</h3><p><b>Pernyataan umum:</b> pengenalan fenomena.</p><p><b>Deretan penjelas:</b> urutan proses atau sebab-akibat.</p><p><b>Penutup:</b> simpulan atau informasi akhir.</p></div><div class="question"><h3>Kata penghubung</h3><p>Contoh: karena, sehingga, kemudian, setelah itu, dan akibatnya.</p><p class="muted">Kata penghubung membantu mengaitkan kalimat dan menunjukkan hubungan antargagasan.</p></div>`]
+ };
+ const d=data[which];$("missionTag").textContent=d[1];$("missionTitle").textContent=d[0];$("missionContent").innerHTML=d[2];
+}
+function speakText(text){
+ if(!("speechSynthesis" in window)){alert("Fitur suara tidak didukung browser ini. Silakan baca teksnya.");return;}
+ speechSynthesis.cancel();const utter=new SpeechSynthesisUtterance(text);utter.lang="id-ID";utter.rate=.88;speechSynthesis.speak(utter);
+}
+function startAll(){renderQuiz();renderWritten();show("quiz");}
+function renderQuiz(){
+ $("quizQuestions").innerHTML=questions.map((q,i)=>`<div class="question"><div class="tag">${q.area}</div><p>${i+1}. ${q.q}</p>${q.picture?'<div class="picture">🌦️ 🌈 ☀️</div>':''}${q.passage?'<div class="feedback">Banjir adalah peristiwa ketika air menggenangi suatu wilayah. Banjir dapat terjadi karena hujan deras dalam waktu lama. Saluran air yang tersumbat sampah juga dapat menyebabkan air meluap.</div>':''}${q.o.map((op,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${op}</label>`).join("")}<div id="fb${i}" class="feedback hidden"></div></div>`).join("");
+ $("quizProgress").style.width="0%";$("quizResult").innerHTML="";quizGraded=false;
+}
+function gradeQuiz(){
+ if(quizGraded)return;
+ let correct=0,answered=0;
+ questions.forEach((q,i)=>{
+  const chosen=document.querySelector(`input[name="q${i}"]:checked`);const fb=$("fb"+i);fb.classList.remove("hidden");
+  if(chosen){answered++;if(Number(chosen.value)===q.a){correct++;fb.innerHTML="✅ Benar! "+q.e;fb.style.background="#e7f7ee";}else{fb.innerHTML="❌ Belum tepat. Jawaban: "+String.fromCharCode(65+q.a)+". "+q.o[q.a]+". "+q.e;fb.style.background="#fff0ed";}}
+  else{fb.innerHTML="Belum dijawab. Jawaban: "+String.fromCharCode(65+q.a)+". "+q.o[q.a]+". "+q.e;fb.style.background="#fff7df";}
+ });
+ const earned=correct*5;score+=earned;stars+=Math.floor(correct/2);quizGraded=true;updateStats();$("quizProgress").style.width="100%";
+ $("quizResult").innerHTML=`<div class="feedback"><b>Hasilmu: ${correct} dari 10 benar.</b><br>Skor bagian ini: ${earned}/50. Kamu memperoleh ${Math.floor(correct/2)} bintang. ${answered<10?"Masih ada soal yang belum dijawab.": "Bagus! Pelajari pembahasan untuk memperkuat pemahamanmu."}</div><div class="actions"><button class="primary" onclick="show('written')">Lanjut ke soal isian →</button></div>`;
+ completed.add("quiz");updateStats();
+}
+function renderWritten(){
+ $("writtenQuestions").innerHTML=written.map((q,i)=>`<div class="question"><p>${i+1}. ${q.q}</p>${q.open?`<textarea id="w${i}" placeholder="Tuliskan jawabanmu di sini..."></textarea>`:`<input id="w${i}" type="text" placeholder="Ketik jawabanmu...">`}<p class="muted">Petunjuk: ${q.hint}</p><div id="wfb${i}" class="feedback hidden"></div></div>`).join("");
+ $("writtenResult").innerHTML="";writtenGraded=false;
+}
+function normalize(s){return s.toLowerCase().trim().replace(/[.,!?]/g,"").replace(/\s+/g," ");}
+function gradeWritten(){
+ if(writtenGraded)return;
+ let total=0;
+ written.forEach((q,i)=>{
+  const val=normalize($("w"+i).value);const fb=$("wfb"+i);fb.classList.remove("hidden");
+  if(!q.open){
+   const ok=q.answers.some(a=>val===normalize(a)||val.includes(normalize(a)));
+   if(ok){total+=5;fb.innerHTML="✅ Benar!";fb.style.background="#e7f7ee";}
+   else{fb.innerHTML="Belum tepat. Contoh jawaban: "+q.answers[0]+". Coba perhatikan kembali petunjuknya.";fb.style.background="#fff0ed";}
+  }else{
+   const min=i===3?8:35;const ok=val.length>=min;
+   if(ok){total+=i===3?5:20;fb.innerHTML="📝 Jawaban tersimpan. Periksa kembali kesesuaian isi, keruntutan, dan penggunaan kata penghubung.";fb.style.background="#e7f7ee";}
+   else{fb.innerHTML="Jawaban masih terlalu singkat. Tambahkan penjelasan agar gagasan lebih lengkap.";fb.style.background="#fff7df";}
+  }
+ });
+ score+=total;stars+=Math.floor(total/10);writtenGraded=true;completed.add("written");updateStats();
+ $("writtenResult").innerHTML=`<div class="feedback"><b>Skor isian otomatis: ${total}/50.</b><br>Nomor 4 dan 5 diperiksa secara sederhana berdasarkan panjang jawaban, bukan penilaian bahasa yang sempurna. Guru tetap perlu menilai isi dan keruntutan tulisan.</div><div class="actions"><button class="primary" onclick="finishGame()">Lihat hasil akhir</button></div>`;
+}
+function finishGame(){
+ show("report");$("reportText").textContent=`Kamu telah menyelesaikan latihan. Skor yang terkumpul: ${score}. Bintang: ${stars}. Ingat, kemampuan berbicara dan membaca nyaring juga perlu dinilai melalui praktik langsung bersama guru.`;
+}
+function restart(){score=0;stars=0;completed.clear();quizGraded=false;writtenGraded=false;updateStats();renderQuiz();renderWritten();show("home");}
+updateStats();
+</script>
+</body>
+</html>
